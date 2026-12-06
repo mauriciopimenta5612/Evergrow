@@ -26,6 +26,8 @@ const bosses = new URLSearchParams(location.search).has('bosses');
 const regional = new URLSearchParams(location.search).has('regional');
 const armory = new URLSearchParams(location.search).get('view') === 'armory';
 const barks = !armory && new URLSearchParams(location.search).has('barks');
+// `?motion` animates creature cards: the left pose walks while turning, the right loops windup and release.
+const motion = !armory && !barks && new URLSearchParams(location.search).has('motion') && !matchMedia('(prefers-reduced-motion: reduce)').matches;
 const barkSamples: Partial<Record<EnemyKind, string>> = { goblin: 'Your boots! My size!', brute: 'Hold still. Heavy hammer.', caster: 'May your socks stay wet!' };
 const abort = new AbortController();
 const scenes: Array<{ canvas: HTMLCanvasElement; poses: CharacterPose[]; groundItem?: ReturnType<typeof generateItem> }> = [];
@@ -103,8 +105,15 @@ if (!armory) {
   }
 }
 const footer = document.createElement('p'); footer.className = 'bestiary-footer';
-footer.textContent = 'Local art review · frozen poses · native text · no gameplay or save access'; root.append(footer);
-function draw() {
+footer.textContent = `Local art review · ${motion ? 'presentation loop' : 'frozen poses'} · native text · no gameplay or save access`; root.append(footer);
+function animate(pose: CharacterPose, index: number, time: number): CharacterPose {
+  if (!motion || pose.kind === 'player') return pose;
+  if (index === 0) { const angle = .5 + time * .45; return { ...pose, time, moving: 1, angle, attackAngle: angle }; }
+  // 2.4-second loop: 1.3 s windup, 0.3 s release, 0.8 s rest.
+  const t = time % 2.4, attack = t < 1.3 ? -t / 1.3 : t < 1.6 ? (t - 1.3) / .3 : 0;
+  return { ...pose, time, attack };
+}
+function draw(time = 2.7) {
   for (const { canvas, poses, groundItem } of scenes) {
     const bounds = canvas.getBoundingClientRect(), width = bounds.width, height = bounds.height;
     if (!width || !height) continue;
@@ -121,7 +130,7 @@ function draw() {
       const groundY=regionalBounds?height-12-regionalBounds.bottom*modelScale:floor;
       c.fillStyle = '#050d1399'; c.beginPath(); c.ellipse(positions[index], groundY + 3, pose.kind === 'brute' ? 38 : 27, 7, 0, 0, Math.PI * 2); c.fill();
       c.strokeStyle = '#68756c25'; c.lineWidth = .65; c.beginPath(); c.ellipse(positions[index], groundY + 3, 37, 11, 0, 0, Math.PI * 2); c.stroke();
-      c.save(); c.translate(positions[index], groundY); c.scale(modelScale,modelScale); drawHumanoid(c, pose); c.restore();
+      c.save(); c.translate(positions[index], groundY); c.scale(modelScale,modelScale); drawHumanoid(c, animate(pose, index, time)); c.restore();
       if (barks && pose.kind !== 'player' && canBark(pose.kind)) {
         const box = placeBattleBark(barkSamples[pose.kind]!, { x: positions[index], y: floor + ENEMY_SPEECH_TOP[pose.kind] * scale },
           { width, height }, line => measureBattleBark(c, line), []);
@@ -136,5 +145,10 @@ function draw() {
   root.dataset.ready = 'true'; root.setAttribute('aria-busy', 'false');
 }
 draw();
-window.addEventListener('resize', draw, { signal: abort.signal });
+window.addEventListener('resize', () => draw(), { signal: abort.signal });
+if (motion) {
+  const start = performance.now();
+  const frame = (now: number) => { if (abort.signal.aborted) return; draw(2.7 + (now - start) / 1000); requestAnimationFrame(frame); };
+  requestAnimationFrame(frame);
+}
 if (import.meta.hot) import.meta.hot.dispose(() => abort.abort());
