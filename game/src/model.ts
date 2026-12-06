@@ -206,7 +206,7 @@ export interface Player {
   dead: boolean;
 }
 
-export type EnemyKind = 'thornReaver' | 'mireSpitter' | 'frostRevenant' | 'emberAcolyte' | 'duneScuttler' | 'stormSentinel' | 'stalker' | 'brute' | 'caster' | 'hound' | 'archer' | 'wisp' | 'goblin' | 'goblinChief' | 'warden' | 'briarMatriarch' | 'ashColossus' | 'graveMarshal';
+export type EnemyKind = 'thornReaver' | 'mireSpitter' | 'frostRevenant' | 'emberAcolyte' | 'duneScuttler' | 'stormSentinel' | 'lanternbearer' | 'stalker' | 'brute' | 'caster' | 'hound' | 'archer' | 'wisp' | 'goblin' | 'goblinChief' | 'warden' | 'briarMatriarch' | 'ashColossus' | 'graveMarshal';
 export type EnemyState = 'idle' | 'patrol' | 'return' | 'chase' | 'windup' | 'attack' | 'recover' | 'dead';
 
 export interface Enemy {

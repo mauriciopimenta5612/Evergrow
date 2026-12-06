@@ -923,9 +923,9 @@ export class Renderer {
     lights.push(...this.effects.getLights(), ...this.materials.lights(reducedMotion));
     for (const shot of sim.projectiles.slice(0, 8)) lights.push(projectileLight(shot, alpha));
     for(const e of sim.enemies)if(isBossKind(e.kind)&&e.hp>0)lights.push({x:e.x,y:e.y-50,radius:150,color:isWildernessBoss(e.kind)?BOSS_PALETTES[e.kind]:'#a3d4b9',power:e.state==='windup'?.48:.23});
-    for (const enemy of sim.enemies) if (enemy.hp > 0 && (enemy.kind === 'caster' || enemy.kind === 'wisp' || enemy.kind === 'emberAcolyte' || enemy.kind === 'stormSentinel' || enemy.kind === 'mireSpitter')) {
+    for (const enemy of sim.enemies) if (enemy.hp > 0 && (enemy.kind === 'caster' || enemy.kind === 'wisp' || enemy.kind === 'emberAcolyte' || enemy.kind === 'stormSentinel' || enemy.kind === 'mireSpitter' || enemy.kind === 'lanternbearer')) {
       lights.push({ x: enemy.x, y: enemy.y - 22, radius: enemy.state === 'windup' ? 100 : 53,
-        color: enemy.kind === 'emberAcolyte' ? '#ffac63' : enemy.kind === 'stormSentinel' ? '#a5baff' : enemy.kind === 'wisp' ? '#93c6ff' : '#8fc88c', power: enemy.state === 'windup' ? .65 : .28 });
+        color: enemy.kind === 'emberAcolyte' ? '#ffac63' : enemy.kind === 'stormSentinel' ? '#a5baff' : enemy.kind === 'lanternbearer' ? '#cfe38a' : enemy.kind === 'wisp' ? '#93c6ff' : '#8fc88c', power: enemy.state === 'windup' ? .65 : .28 });
     }
     // Combat illumination gets the finite light budget before distant lanterns.
     for (const light of environmentLights) light.stationary = true;

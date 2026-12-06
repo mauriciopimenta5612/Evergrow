@@ -17,7 +17,7 @@ export { ArtLibrary } from './prop-art.ts';
 // Adding an enemy kind must provide its drawing explicitly instead of silently
 // falling through to another creature's artwork.
 const enemies: Record<Exclude<CharacterPose['kind'], 'player'>,
-  (ctx: CanvasRenderingContext2D, pose: CharacterPose, color: Color) => void> = { thornReaver: drawRegionalEnemy, mireSpitter: drawRegionalEnemy, frostRevenant: drawRegionalEnemy, emberAcolyte: drawRegionalEnemy, duneScuttler: drawRegionalEnemy, stormSentinel: drawRegionalEnemy, briarMatriarch, ashColossus, graveMarshal, warden, stalker, brute, caster, hound, archer, wisp, goblin, goblinChief };
+  (ctx: CanvasRenderingContext2D, pose: CharacterPose, color: Color) => void> = { thornReaver: drawRegionalEnemy, mireSpitter: drawRegionalEnemy, frostRevenant: drawRegionalEnemy, emberAcolyte: drawRegionalEnemy, duneScuttler: drawRegionalEnemy, stormSentinel: drawRegionalEnemy, lanternbearer: drawRegionalEnemy, briarMatriarch, ashColossus, graveMarshal, warden, stalker, brute, caster, hound, archer, wisp, goblin, goblinChief };
 
 /** Draw an articulated figure around (0, 0), its ground-contact point. */
 export function drawHumanoid(ctx: CanvasRenderingContext2D, pose: CharacterPose): void {

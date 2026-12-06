@@ -166,8 +166,56 @@ function sentinel(r:CreatureRig,p:CharacterPose,fall:number):void {
   r.plate([0,0,55*(1-fall)+4],diamond,'#445971','#c4dceb',.48);
   r.plate([0,0,10*(1-fall)+2],diamond,'#566984','#bcd4eb',.45);
 }
+/** Hunched, hooded glider with a hooked pole: its lantern swings on a short chain, rises
+ * overhead to call the lure, and gutters out on the ground when the bearer falls. */
+function lanternbearer(r:CreatureRig,p:CharacterPose,fall:number):void {
+  const wind=clamp(-p.attack),hit=p.attack>0?Math.sin(p.attack*Math.PI):0,h=1-fall*.84,lean=fall*18+p.moving*3*(1-fall),lit=1-fall;
+  const glide=Math.sin(p.time*2.2)*(1.2+p.moving*.8)*lit,trail=p.moving*6;
+  const flicker=(Math.sin(p.time*17)*.5+.5)*.35+(Math.sin(p.time*6.3)*.5+.5)*.65,flame=smooth(clamp(1-fall/.65));
+  // Tattered hem strands drag behind the glide; there are no visible feet.
+  for(let i=-2;i<=2;i++) {
+    const sway=Math.sin(p.time*3.1+i*1.7)*1.6*lit;
+    r.limb([lean-2,i*4.2,(8+glide)*h],[lean-4-trail+sway,i*4.2,1],3,'#30362f','#353c34');
+  }
+  r.plate([lean-2,0,(22+glide)*h],[[-15,18],[-10,-14],[-4,-24],[6,-22],[11,-10],[15,18],[8,15],[4,21],[-1,16],[-6,21]],'#3a403a','#6f7c66',1-fall*.3);
+  r.plate([lean-6,0,(44+glide)*h],[[-9,4],[-7,-7],[1,-11],[8,-5],[7,5],[-1,8]],'#30362f','#5f6b58',1.15);
+  r.limb([lean+3,-5,(28+glide)*h],[lean+4,5,(28+glide)*h],.9,'#3a3226','#5b4a36');
+  const head:V=[lean+10+wind*2,0,(49+glide-wind*2)*h];
+  r.plate(head,[[-7,5],[-6,-4],[-1,-12],[4,-8],[8,1],[5,7],[-2,8]],'#1f2326','#56604f');
+  r.plate([head[0]+3,0,head[2]-1],[[-4,-2],[3,-3],[4,2],[0,4],[-4,2]],'#0b0f10','#2c3431',.9);
+  for(const side of [-1,1])r.plate([head[0]+5,side*1.8,head[2]],[[-1,-.7],[1,-.7],[1,.7],[-1,.7]],fall?'#2f3a33':'#e8f0a4','#fbffd8');
+  // Right hand drags a loose chain; links trail behind as the bearer glides.
+  const chainHand:V=[lean+1,13,(22+glide)*h];
+  r.limb([lean+1,8,(44+glide)*h],[lean-1,13,(33+glide)*h],4.5,'#3a403a','#6f7c66');
+  r.limb([lean-1,13,(33+glide)*h],chainHand,2.2,'#7d7a64','#c4bd98');
+  let link:V=chainHand;
+  for(let i=1;i<=6;i++) {
+    const next:V=[chainHand[0]-i*3.2-trail*i/6,14+i*1.2+Math.sin(p.time*2+i)*.8*lit,Math.max(1,chainHand[2]-i*6)];
+    r.limb(link,next,.7,'#4a443c','#9b8f78');if(i%2===0)r.plate(next,diamond,'#4a443c','#9b8f78',.22);link=next;
+  }
+  // Overlong left arm holds the pole; windup lifts the lantern overhead, release thrusts it forward.
+  const elbow:V=[lean+1,-19,(33+glide+wind*8)*h],hand:V=[lean+15+hit*10,-16,(30+glide+wind*14)*h];
+  r.limb([lean+2,-8,(45+glide)*h],elbow,4.5,'#3a403a','#6f7c66');
+  r.limb(elbow,hand,1.7,'#7d7a64','#c4bd98');
+  for(let i=0;i<3;i++)r.limb(hand,[hand[0]+1.5,-16+(i-1)*1.2,hand[2]-1-i*1.3],.8,'#8a8670','#cdc6a2');
+  const top:V=[hand[0]+3+hit*6+fall*14,-16,(hand[2]+28+wind*10)*h];
+  r.limb([hand[0]-4,-16,Math.max(1,hand[2]-30)],top,1.6,'#3b3128','#7e6a52');
+  const hook:V[]=[top,[top[0]+5,-18,top[2]+4*h],[top[0]+10,-21,top[2]+1],[top[0]+11,-22,top[2]-4*h]];
+  for(let i=0;i<3;i++)r.limb(hook[i],hook[i+1],1.3,'#3b3128','#7e6a52');
+  const tip=hook[3],swing=(Math.sin(p.time*2.4)*.8*(1-wind*.6)+Math.sin(p.time*4)*p.moving*.35)*lit;
+  const hanging:V=[tip[0]+Math.sin(swing)*11-p.moving*2,tip[1]+Math.sin(p.time*1.7)*1.5*lit,tip[2]-14*Math.cos(swing)];
+  const lamp:V=[hanging[0]+(lean+12-hanging[0])*fall,hanging[1]-3*fall,hanging[2]+(2-hanging[2])*fall];
+  if(fall<.6)r.limb(tip,[lamp[0],lamp[1],lamp[2]+7],.8,'#5a5146','#a39780');
+  r.plate([lamp[0],lamp[1],lamp[2]+6],[[-3,1],[0,-3],[3,1]],'#2f2a24','#8f7e5d');
+  r.plate(lamp,[[-4,-6],[4,-6],[5,-2],[4,5],[-4,5],[-5,-2]],mixColor('#2c2c26','#6b6a3e',flame),'#8f8458');
+  r.plate(lamp,[[-3.6,-5],[-2.8,-5],[-2.8,4],[-3.6,4]],'#2f2a24','#4a4234');
+  r.plate(lamp,[[2.8,-5],[3.6,-5],[3.6,4],[2.8,4]],'#2f2a24','#4a4234');
+  r.plate(lamp,diamond,mixColor('#3a3f33','#f1f5a8',flame),mixColor('#4a5040','#fffbe0',flame),(.26+flicker*.08+wind*.1)*(1-fall*.5));
+  r.glow(lamp,22+wind*10,'#cfe38a',(.3+flicker*.08+wind*.25)*lit);
+}
 const painters: Record<RegionalEnemyKind,(r:CreatureRig,p:CharacterPose,fall:number)=>void> = {
   thornReaver:reaver,mireSpitter:spitter,frostRevenant:revenant,emberAcolyte:acolyte,duneScuttler:scuttler,stormSentinel:sentinel,
+  lanternbearer,
 };
 export function drawRegionalEnemy(c:CanvasRenderingContext2D,p:CharacterPose,color:Color):void {
   const r=new CreatureRig(c,p.angle,color);painters[p.kind as RegionalEnemyKind](r,p,0);r.draw();

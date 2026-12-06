@@ -37,6 +37,7 @@ const roles: Record<EnemyKind, { role: string; detail: string; attack: number }>
   emberAcolyte: {role:'Emberfall / Sunscar',detail:'Visible firebolts; every third cast calls a larger flare.',attack:-.8},
   duneScuttler: {role:'Sunscar / Steppe',detail:'Pincer strikes followed by a committed rushing sting.',attack:-.75},
   stormSentinel: {role:'Highlands',detail:'Crystal bolts followed by a charged five-bolt fan.',attack:-.8},
+  lanternbearer: {role:'Mire / Deadwood',detail:'Swaying lantern bolts; every third turn it raises the lantern to call a lure of cold light.',attack:-.8},
   briarMatriarch: {role:'Wilderness boss',detail:'Thorn sweeps, hunting lunges and erupting roots.',attack:-.6},
   ashColossus: {role:'Wilderness boss',detail:'Crushing blows and staggered molten fractures.',attack:-.6},
   graveMarshal: {role:'Wilderness boss',detail:'Sword charges and a rally for surviving guards.',attack:-.6},

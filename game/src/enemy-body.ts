@@ -16,6 +16,7 @@ export const ENEMY_BODY_BOUNDS: Record<EnemyKind, { radiusX: number; top: number
   emberAcolyte: { radiusX: 35, top: -70, bottom: 6 },
   duneScuttler: { radiusX: 44, top: -58, bottom: 20 },
   stormSentinel: { radiusX: 34, top: -69, bottom: 8 },
+  lanternbearer: { radiusX: 56, top: -106, bottom: 19, headTop: -70 },
   briarMatriarch: { radiusX: 82, top: -127, bottom: 10 },
   ashColossus: { radiusX: 82, top: -127, bottom: 10 },
   graveMarshal: { radiusX: 130, top: -127, bottom: 10 },

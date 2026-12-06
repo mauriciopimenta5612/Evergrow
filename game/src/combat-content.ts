@@ -94,6 +94,11 @@ export const ENEMY_DEFINITIONS: Readonly<Record<EnemyKind, EnemyDefinition>> = O
     attack: 'projectile', projectile: Object.freeze({ owner: 'enemy', speed: 175, life: 2.2, radius: 4, damage: 15 }),
     projectileStyle: 'lightning', shotOffsets: Object.freeze([0]), maxAttackDistance: 270, retreatDistance: 100,
     awarenessDistance: 420, preferredDistance: 225, role: 'ranged', knockbackDistance: 8, interruptible: true }),
+  lanternbearer: Object.freeze({ name: 'Gloam Lanternbearer', hp: 70, xpReward: 35, radius: 12, speed: 62,
+    windup: .72, active: .14, recovery: .82, range: 300, damage: 13, aimLock: .26,
+    attack: 'projectile', projectile: Object.freeze({ owner: 'enemy', speed: 160, life: 2.2, radius: 5, damage: 13 }),
+    projectileStyle: 'spirit', shotOffsets: Object.freeze([0]), maxAttackDistance: 260, retreatDistance: 90,
+    awarenessDistance: 400, preferredDistance: 210, role: 'ranged', knockbackDistance: 12, interruptible: true }),
   briarMatriarch: Object.freeze({ name: 'Briar Matriarch', hp: 1450, xpReward: 160, radius: 27, speed: 88, windup: .85, active: .28, recovery: 1.1, range: LAIR_RULES.sweepReach, damage: 21, aimLock: 0, attack: 'melee', arc: LAIR_RULES.sweepArc, lungeSpeed: 0, awarenessDistance: 430, preferredDistance: 110, role: 'heavy', knockbackDistance: 0, interruptible: false }),
   ashColossus: Object.freeze({ name: 'Ashbound Colossus', hp: 1900, xpReward: 160, radius: 27, speed: 57, windup: .85, active: .28, recovery: 1.1, range: LAIR_RULES.sweepReach, damage: 26, aimLock: 0, attack: 'melee', arc: LAIR_RULES.sweepArc, lungeSpeed: 0, awarenessDistance: 430, preferredDistance: 110, role: 'heavy', knockbackDistance: 0, interruptible: false }),
   graveMarshal: Object.freeze({ name: 'Grave Marshal', hp: 1650, xpReward: 160, radius: 27, speed: 75, windup: .85, active: .28, recovery: 1.1, range: LAIR_RULES.sweepReach, damage: 23, aimLock: 0, attack: 'melee', arc: LAIR_RULES.sweepArc, lungeSpeed: 0, awarenessDistance: 430, preferredDistance: 110, role: 'heavy', knockbackDistance: 0, interruptible: false }),
@@ -142,7 +147,7 @@ export const ENEMY_DEFINITIONS: Readonly<Record<EnemyKind, EnemyDefinition>> = O
     knockbackDistance: 18, interruptible: true }),
 });
 
-export const REGIONAL_ENEMY_KINDS = Object.freeze(['thornReaver', 'mireSpitter', 'frostRevenant', 'emberAcolyte', 'duneScuttler', 'stormSentinel'] as const);
+export const REGIONAL_ENEMY_KINDS = Object.freeze(['thornReaver', 'mireSpitter', 'frostRevenant', 'emberAcolyte', 'duneScuttler', 'stormSentinel', 'lanternbearer'] as const);
 export type RegionalEnemyKind = typeof REGIONAL_ENEMY_KINDS[number];
 export function isRegionalEnemy(kind: EnemyKind): kind is RegionalEnemyKind { return (REGIONAL_ENEMY_KINDS as readonly EnemyKind[]).includes(kind); }
 
@@ -163,6 +168,8 @@ export const ENEMY_SIGNATURE_ATTACKS: Readonly<Partial<Record<EnemyKind, EnemyDe
     projectile: Object.freeze({ owner: 'enemy', speed: 210, life: 1.7, radius: 5, damage: 11 }),
     projectileStyle: 'lightning', shotOffsets: Object.freeze([-.44,-.22,0,.22,.44]), warning: true,
     maxAttackDistance: 270, retreatDistance: 70, damage: 11, windup: 1.25, aimLock: .2, recovery: 1.3 }),
+  lanternbearer: Object.freeze({ ...ENEMY_DEFINITIONS.lanternbearer, attack: 'ground', blastRadius: 68,
+    blastStyle: 'spirit', maxAttackDistance: 260, retreatDistance: 0, damage: 20, windup: 1.3, aimLock: .25, recovery: 1.15 }),
 });
 /** Elite basics trade individual hit strength for quicker, narrower pressure. Ground
  * blasts and pounces keep their escape windows; heavy basics remain every third turn. */

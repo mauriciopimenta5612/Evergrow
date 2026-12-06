@@ -49,6 +49,12 @@ export const ENEMY_DEATHS: Readonly<Record<EnemyKind, Four>> = Object.freeze({
     a('Sideward fall', 'Twist → limbs yield → settles', 'roll', .46, .9, 7, .55),
     a('Last breath', 'Sink → limbs curl → settles', 'curl', .62, 1.2, -3, -.15),
   ] as const),
+  lanternbearer: Object.freeze([
+    a('Lantern gutters', 'Pole slips → hood bows → flame dies', 'front', .5, .95, 5, .15),
+    a('Reeling impact', 'Recoil → robe folds → lantern rolls', 'back', .55, 1.1, 10, -.3),
+    a('Sideward fall', 'Twist → pole yields → settles', 'roll', .46, .9, 7, .55),
+    a('Last light', 'Sink → robe pools → lantern dims', 'curl', .62, 1.2, -3, -.15),
+  ] as const),
   stalker: Object.freeze([
     a('Knees give way', 'Buckle → knees → shoulder', 'kneel', .58, .96, 5, .18),
     a('Backwards impact', 'Recoil → hips → back', 'back', .47, .85, 10, -.12),
